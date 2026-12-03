@@ -1,0 +1,90 @@
+/* animations.css — Keyframes and motion (incl. reduced-motion) */
+
+#fx {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 100;
+}
+
+.react {
+  position: absolute;
+  font-size: 30px;
+  width: 34px;
+  height: 34px;
+  line-height: 34px;
+  text-align: center;
+}
+
+.react::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--b);
+  border-radius: 50%;
+  animation: pulse .9s ease-out forwards;
+}
+
+.orb {
+  width: 34px;
+  height: 34px;
+  will-change: transform,opacity;
+  animation: orbit var(--d) cubic-bezier(.3,.6,.4,1) forwards;
+}
+
+@keyframes orbit {
+  from {
+    opacity: 0;
+    transform: rotate(var(--a0)) translateX(0) rotate(calc(-1*var(--a0))) scale(.5);
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    transform: rotate(var(--a1)) translateX(var(--r)) rotate(calc(-1*var(--a1))) scale(1.2);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(.88);
+  }
+}
+
+@keyframes pulse {
+  from {
+    transform: scale(.4);
+    opacity: .8;
+  }
+
+  to {
+    transform: scale(3);
+    opacity: 0;
+  }
+}
+
+@keyframes fade {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  #orbits * { transition: none !important; }
+  .react { animation: none !important; }
+  .react::after { display: none; }
+  .orb { animation: fade 1.2s forwards !important; }
+  .ripple, #room.enter::before { display: none; }
+}
+
+.ripple { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; border: 1.5px solid var(--c); animation: ripple .55s ease-out forwards; }
+@keyframes ripple { from { transform: scale(.3); opacity: .8; } to { transform: scale(1.8); opacity: 0; } }
+#room.enter::before { content: ""; position: absolute; left: -30px; top: 50%; width: 60px; height: 60px; margin-top: -30px; border-radius: 50%; border: 2px solid var(--p); pointer-events: none; z-index: 5; will-change: transform, opacity; animation: wave .6s cubic-bezier(.2,.7,.2,1) forwards; }
+#room.enter #msgs { animation: rise .35s ease-out; }
+@keyframes wave { from { transform: scale(.4); opacity: .9; } to { transform: scale(26); opacity: 0; } }
+@keyframes rise { from { opacity: 0; } }

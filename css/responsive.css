@@ -1,0 +1,92 @@
+/* responsive.css — Tablet and mobile layouts (loads last) */
+
+@media (max-width: 1000px) {
+  #app {
+    grid-template-columns: 72px 260px 1fr;
+  }
+
+}
+
+@media (max-width: 720px) {
+  #app {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0,1fr) 64px;
+    padding: 8px;
+    gap: 8px;
+  }
+
+  #dock {
+    grid-row: 2;
+    flex-direction: row;
+    justify-content: space-around;
+    align-self: stretch;
+    border-radius: 32px;
+    padding: 6px;
+  }
+
+  .nav::after {
+    display: none;
+  }
+
+  #panel,#chat {
+    grid-row: 1;
+    grid-column: 1;
+  }
+
+  #chat {
+    display: none;
+  }
+
+  #app.chatting #panel {
+    display: none;
+  }
+
+  #app.chatting #chat {
+    display: flex;
+  }
+
+  #app.chatting #dock {
+    display: none;
+  }
+
+  #app.chatting {
+    grid-template-rows: minmax(0,1fr);
+  }
+
+  #drawer {
+    left: 8px;
+    right: 8px;
+    width: auto;
+  }
+
+  .bubble {
+    max-width: 85%;
+  }
+
+  #chat::after {
+    display: none;
+  }
+
+  .av {
+    margin: 8px;
+  }
+
+}
+
+@media (min-width: 721px) {
+  #back {
+    display: none;
+  }
+
+}
+
+@media (max-width:720px) {
+  #app.panel-open { grid-template-columns:1fr; grid-template-rows:minmax(0,1fr) 64px; }
+  #app.panel-open #dock { grid-column:1; grid-row:2; }
+  #app.panel-open #chat { grid-column:1; grid-row:1; display:flex; min-width:0; }
+  #app.panel-open #panel { position:fixed; z-index:40; left:8px; top:8px; bottom:80px; width:min(290px,78vw); display:flex; border-radius:22px; background:rgba(13,15,31,.97); box-shadow:0 20px 70px rgba(0,0,0,.55); }
+  #app.panel-open #hubCloseAll { display:grid; }
+  #app.panel-open #chat { margin-left:min(0px,0vw); }
+  #app.panel-open #dock { display:flex; }
+  #app.chatting #dock { display:flex; }
+}

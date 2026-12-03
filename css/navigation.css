@@ -1,0 +1,75 @@
+/* navigation.css — Floating navigation dock */
+
+.nav {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  position: relative;
+  color: var(--t2);
+  transition: .18s;
+}
+
+.nav:hover {
+  color: var(--t);
+  transform: scale(1.08);
+}
+
+.nav::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: 58px;
+  background: var(--dark); border: 1px solid var(--line); padding: 4px 9px;
+  border-radius: 8px;
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .18s;
+}
+
+.nav:hover::after {
+  opacity: 1;
+}
+
+#dock {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 12px;
+  border-radius: 40px;
+  align-self: center;
+  height: max-content;
+}
+
+.nav::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  opacity: 0;
+  transform: scale(.7) rotate(0);
+  transition: transform .45s cubic-bezier(.2,.7,.2,1),opacity .3s,border-color .3s;
+}
+
+.nav:hover::before {
+  opacity: .7;
+  border-color: rgba(135,91,255,.45);
+  transform: scale(1) rotate(120deg);
+}
+
+.nav.on {
+  color: #fff;
+  background: radial-gradient(circle,rgba(135,91,255,.35),var(--elev) 70%);
+  box-shadow: 0 0 0 1px var(--p),0 0 14px rgba(135,91,255,.4);
+}
+
+.nav.on::before {
+  opacity: 1;
+  border-color: rgba(135,91,255,.75);
+  border-top-color: var(--b);
+  transform: scale(1) rotate(180deg);
+  box-shadow: 0 0 18px rgba(135,91,255,.4);
+}

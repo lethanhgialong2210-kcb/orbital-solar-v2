@@ -1,0 +1,197 @@
+/* orbital.css — Orbit background, rings, avatar orbits, circular geometry */
+
+.ring {
+  border-radius: 50%;
+  border: 2px solid var(--p);
+  box-shadow: 0 0 0 8px rgba(161,107,255,.12),0 0 0 16px rgba(67,185,255,.06);
+}
+
+#orbitBg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+#orbits {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+#orbits .o1,#orbits .o2,#orbits .o3,#orbits .o4 {
+  transform-origin: 500px 500px;
+  transition: transform 1.4s cubic-bezier(.2,.7,.2,1);
+}
+
+#orbits .o1 {
+  transform: rotate(calc(var(--spin,0)*1deg));
+}
+
+#orbits .o2 {
+  transform: rotate(calc(var(--spin,0)*-1.6deg));
+}
+
+#orbits .o3 {
+  transform: rotate(calc(var(--spin,0)*2.4deg));
+}
+
+.logo {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto;
+  position: relative;
+  box-shadow: 0 0 0 10px rgba(161,107,255,.12),0 0 0 22px rgba(67,185,255,.07),0 0 30px rgba(135,91,255,.5);
+}
+
+.logo::before {
+  content: "";
+  position: absolute;
+  inset: -34px;
+  border-radius: 50%;
+  border: 1px dashed rgba(135,91,255,.4);
+  background: radial-gradient(circle at 50% 3px,var(--b) 0 3px,transparent 4px);
+  transition: transform 1s cubic-bezier(.2,.7,.2,1);
+}
+
+#authForm:focus-within .logo::before {
+  transform: rotate(180deg);
+}
+
+.av {
+  outline: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg,var(--p),var(--b));
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  flex: none;
+  background-size: cover;
+  position: relative;
+  margin: 9px;
+  --st: #6b7280;
+}
+
+.av.on {
+  --st: #34d399;
+}
+
+.av::before,.av::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.av::before {
+  inset: -6px;
+  border: 1.5px solid rgba(135,91,255,.5);
+  border-top-color: var(--b);
+  background: radial-gradient(circle at 50% 5px,var(--st) 0 3.5px,transparent 4.5px);
+  transform: rotate(40deg);
+  transition: transform .7s cubic-bezier(.2,.7,.2,1),box-shadow .3s;
+}
+
+.av::after {
+  inset: -11px;
+  border: 1px solid rgba(67,185,255,.2);
+  transform: rotate(-30deg);
+  transition: transform .9s cubic-bezier(.2,.7,.2,1);
+}
+
+.av:hover::before,.row:hover .av::before,.row.sel .av::before {
+  transform: rotate(400deg);
+}
+
+.av:hover::after,.row:hover .av::after,.row.sel .av::after {
+  transform: rotate(-210deg);
+}
+
+.row.sel .av::before {
+  border-color: var(--p);
+  box-shadow: 0 0 12px rgba(135,91,255,.55);
+}
+
+#prof .av {
+  width: 76px;
+  height: 76px;
+  margin: 18px auto 20px;
+  font-size: 28px;
+}
+
+#chat::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-radial-gradient(circle at 88% 112%,transparent 0 78px,rgba(135,91,255,.09) 79px 80px,transparent 81px 160px);
+}
+
+#chat::after {
+  content: "";
+  position: absolute;
+  width: 460px;
+  height: 460px;
+  right: -170px;
+  bottom: -190px;
+  border-radius: 50%;
+  pointer-events: none;
+  border: 2px solid transparent;
+  border-top-color: rgba(135,91,255,.45);
+  border-left-color: rgba(67,185,255,.28);
+}
+
+#panel::before {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  left: -130px;
+  top: -130px;
+  border-radius: 50%;
+  pointer-events: none;
+  border: 1px solid rgba(135,91,255,.22);
+  box-shadow: 0 0 0 30px rgba(67,185,255,.035);
+}
+
+#empty::before {
+  content: "";
+  display: block;
+  width: 110px;
+  height: 110px;
+  margin: 0 auto 56px;
+  border-radius: 50%;
+  border: 2px solid var(--p);
+  box-shadow: 0 0 0 14px rgba(161,107,255,.12),0 0 0 32px rgba(67,185,255,.07),0 0 0 54px rgba(135,91,255,.045),0 0 40px rgba(135,91,255,.4);
+}
+
+.bubble::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  pointer-events: none;
+  border: 1px solid rgba(255,255,255,.2);
+  box-shadow: 0 0 0 10px rgba(255,255,255,.04);
+}
+
+.out::before {
+  right: -24px;
+  top: -28px;
+}
+
+.in::before {
+  left: -26px;
+  top: -28px;
+  border-color: rgba(135,91,255,.3);
+}
+
+#orbits .o4 { transform: rotate(calc(var(--spin,0)*.8deg)); }

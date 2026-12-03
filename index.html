@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ORBITAL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/layout.css"><link rel="stylesheet" href="css/navigation.css"><link rel="stylesheet" href="css/chat.css"><link rel="stylesheet" href="css/orbital.css"><link rel="stylesheet" href="css/animations.css"><link rel="stylesheet" href="css/responsive.css"><link rel="stylesheet" href="css/hub.css"></head><body><div id="orbitBg" aria-hidden="true" style="position:fixed;top:0;right:0;bottom:0;left:0;z-index:-1;pointer-events:none;overflow:hidden"><svg id="orbits" width="100%" height="100%" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" style="position:absolute;top:0;left:0;width:100%;height:100%;display:block;pointer-events:none"><defs>
+<radialGradient id="nd"><stop offset="0" stop-color="#43B9FF"/><stop offset=".35" stop-color="#875BFF" stop-opacity=".75"/><stop offset="1" stop-color="#875BFF" stop-opacity="0"/></radialGradient>
+<linearGradient id="arc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#875BFF"/><stop offset="1" stop-color="#43B9FF"/></linearGradient></defs>
+<g class="o1" fill="none" stroke="#875BFF" stroke-opacity=".28"><circle cx="500" cy="500" r="150"/><circle cx="500" cy="500" r="290"/><circle cx="500" cy="500" r="440"/><circle cx="500" cy="500" r="620"/><circle cx="500" cy="500" r="820" stroke-opacity=".16"/></g>
+<g class="o2" fill="none" stroke="url(#arc)" stroke-width="2" stroke-opacity=".7" stroke-linecap="round"><circle cx="500" cy="500" r="290" stroke-dasharray="300 1520"/><circle cx="500" cy="500" r="440" stroke-dasharray="520 2250"/><circle cx="500" cy="500" r="620" stroke-dasharray="380 3500"/></g>
+<g class="o4" fill="none" stroke="url(#arc)" stroke-opacity=".38" stroke-width="1.2"><ellipse cx="500" cy="500" rx="540" ry="210" transform="rotate(-28 500 500)"/><ellipse cx="500" cy="500" rx="380" ry="150" transform="rotate(35 500 500)" stroke-dasharray="5 11"/><circle cx="976" cy="247" r="16" fill="url(#nd)" stroke="none"/><circle cx="976" cy="247" r="3" fill="#65D9FF" stroke="none"/><circle cx="189" cy="282" r="14" fill="url(#nd)" stroke="none"/><circle cx="189" cy="282" r="3" fill="#A16BFF" stroke="none"/></g><g class="o3"><circle cx="606" cy="394" r="16" fill="url(#nd)"/><circle cx="606" cy="394" r="3" fill="#43B9FF"/><circle cx="295" cy="705" r="20" fill="url(#nd)"/><circle cx="295" cy="705" r="3.5" fill="#E5E7EB"/><circle cx="811" cy="811" r="22" fill="url(#nd)"/><circle cx="811" cy="811" r="3.5" fill="#43B9FF"/><circle cx="62" cy="62" r="24" fill="url(#nd)"/><circle cx="62" cy="62" r="4" fill="#875BFF"/></g></svg></div>
+<section id="auth"><form id="authForm" class="glass">
+ <div class="ring logo"></div><h1>ORBITAL</h1><p class="muted">A messaging space shaped by interaction.</p>
+ <input id="aUser" placeholder="Username (a-z, 0-9, _)" autocomplete="username" hidden>
+ <input id="aEmail" type="email" placeholder="Email" required autocomplete="email">
+ <input id="aPass" type="password" placeholder="Password (min 8)" required minlength="8" autocomplete="current-password">
+ <button class="primary" id="aGo">Log in</button><p id="aErr" class="err"></p>
+ <button type="button" class="link" id="aSwap">New here? Create an account</button></form></section>
+<div id="app" hidden>
+ <nav id="dock" class="glass">
+  <button class="nav on" data-tip="Messages" data-v="list"><i data-lucide="message-circle"></i></button>
+  <button class="nav" data-tip="Friends" data-v="friends"><i data-lucide="users"></i></button>
+  <button class="nav" data-tip="Notifications" data-v="notifications"><i data-lucide="bell"></i><span class="nav-badge" id="notificationBadge" hidden>0</span></button>
+  <button class="nav" data-tip="Discover" data-v="discover"><i data-lucide="compass"></i></button>
+  <button class="nav" data-tip="Profile" data-v="me"><i data-lucide="user-round"></i></button>
+  <button class="nav" data-tip="Settings" data-v="set"><i data-lucide="settings"></i></button>
+  <button class="nav" data-tip="Log out" id="logout"><i data-lucide="log-out"></i></button></nav>
+ <section id="solarHub" class="solar-hub expanded" aria-label="Expanded Solar Hub">
+  <div class="hub-orbit orbit-a"></div><div class="hub-orbit orbit-b"></div><div class="hub-orbit orbit-c"></div>
+  <div id="hubStage" class="hub-stage"></div>
+  <div class="hub-controls"><button id="hubViewAll" class="hub-action">View all conversations</button><button id="hubExpand" class="hub-expand" aria-label="Collapse conversation hub">◉</button></div>
+ </section>
+ <aside id="panel" class="glass" aria-label="Navigation workspace"><div class="ph"><div><p class="panel-kicker">ORBITAL SPACE</p><h2 id="pTitle">Messages</h2></div><button id="hubCloseAll" class="ic" aria-label="Close panel">×</button></div>
+  <div id="panelIntro" class="panel-intro">Your conversations, arranged in one constellation.</div>
+  <div class="search-wrap" id="searchWrap"><i data-lucide="search"></i><input id="search" placeholder="Search conversations or @username" autocomplete="off"></div><div id="list"></div><div id="panelExtra"></div></aside>
+ <main id="chat" class="glass"><div id="empty" class="muted">Select a conversation to start</div>
+  <div id="room" hidden>
+   <header><button id="back" class="ic"><i data-lucide="arrow-left"></i></button><div id="hAv" class="av"></div>
+    <div class="grow"><b id="hName"></b><div id="hSt" class="muted sm"></div></div>
+    <button id="openDrawer" class="ic" title="Options"><i data-lucide="more-vertical"></i></button></header>
+   <div id="msgs"></div>
+   <footer><div id="emojis"></div><button id="emojiBtn" class="ic" title="Reactions"><i data-lucide="smile"></i></button>
+    <button class="ic" title="Attachments (coming soon)" disabled><i data-lucide="paperclip"></i></button>
+    <input id="text" maxlength="2000" placeholder="Message" autocomplete="off">
+    <button id="send" class="ic send"><i data-lucide="send"></i></button></footer></div></main>
+ <aside id="drawer" class="glass"><div class="ph"><h2>Details</h2><button id="closeDrawer" class="ic"><i data-lucide="x"></i></button></div>
+  <div id="prof"></div><h3>Your message style</h3><div id="bgTabs"></div><div id="bgOpts"></div>
+  <div id="imgCtl" hidden><input type="file" id="bgFile" accept="image/png,image/jpeg,image/webp">
+   <label>Position <input type="range" id="bgPos" min="0" max="100" value="50"></label>
+   <label>Overlay <input type="range" id="bgDim" min="0" max="80" value="35"></label></div>
+  <div id="preview" class="bubble out">Preview of your bubble</div>
+  <h3>Shared media</h3><p class="muted sm">Nothing shared yet.</p></aside>
+</div><div id="fx" aria-hidden="true"></div>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script type="module" src="js/app.js"></script></body></html>
